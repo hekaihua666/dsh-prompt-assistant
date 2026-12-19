@@ -1,0 +1,63 @@
+{
+  "name": "dsh-prompt-assistant",
+  "version": "0.3.0",
+  "description": "预测下一句、匹配历史和停顿续写。Tab 整句采纳，→ 逐词补入，↓ 换一条。",
+  "license": "MIT",
+  "author": "hkh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hekaihua666/dsh-prompt-assistant.git"
+  },
+  "homepage": "https://github.com/hekaihua666/dsh-prompt-assistant#readme",
+  "bugs": {
+    "url": "https://github.com/hekaihua666/dsh-prompt-assistant/issues"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "inline.png",
+    "history.png",
+    "dock.png",
+    "settings.png",
+    "locale",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0-rc.2 <0.4.0-0"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "prompt-prediction",
+    "autocomplete",
+    "ghost-text",
+    "composer"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

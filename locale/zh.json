@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "dsh-Prompt- Assistant",
+    "description": "预测下一句、匹配历史和停顿续写。Tab 整句采纳，→ 逐词补入，↓ 换一条。"
+  }
+}
